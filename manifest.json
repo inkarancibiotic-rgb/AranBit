@@ -1,0 +1,32 @@
+{
+  "id": "./index.html",
+  "name": "AranBit — BTC Risk & Trade Monitor",
+  "short_name": "AranBit",
+  "description": "Calculadora de tamaño de posición, monitor de precio BTC en vivo, alertas sonoras y diario de operaciones PyG.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1420",
+  "theme_color": "#0b1420",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
