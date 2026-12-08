@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="AranBit" />
-  <title>AranBit — Calculadora & Monitor BTC</title>
+  <title>AranBit — Calculadora, Gráfica & Monitor BTC</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -465,6 +465,185 @@
       gap: 8px;
     }
 
+    /* ==========================================
+       CHART TAB STYLES (GRÁFICA MULTIPERIODO)
+       ========================================== */
+    .tf-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      background: var(--bg-base);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .tf-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 8px 2px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tf-btn.active {
+      background: var(--blue);
+      color: #020617;
+    }
+
+    .chart-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      min-height: 24px;
+    }
+    .chart-inspect-info {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .chart-type-toggle {
+      display: inline-flex;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .chart-type-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .chart-type-btn.active {
+      background: var(--bg-card-alt);
+      color: var(--text-main);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      touch-action: none;
+    }
+    #btc-chart-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .minmax-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .minmax-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .minmax-card.high { border-color: var(--emerald-border); }
+    .minmax-card.low { border-color: var(--rose-border); }
+    .minmax-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .minmax-val {
+      font-size: 18px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 2px;
+    }
+    .minmax-meta {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .minmax-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .mini-action-btn {
+      flex: 1;
+      background: var(--bg-base);
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .mini-action-btn:active { opacity: 0.75; }
+
+    /* Range Thermometer */
+    .range-bar-wrap {
+      margin-top: 4px;
+    }
+    .range-track {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--rose) 0%, var(--amber) 50%, var(--emerald) 100%);
+      margin: 8px 0 6px;
+    }
+    .range-thumb {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #020617;
+      box-shadow: 0 0 8px rgba(255,255,255,0.8);
+      transition: left 0.2s ease-out;
+    }
+
+    /* Multi-period Summary Table */
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    .summary-table th {
+      text-align: left;
+      color: var(--text-dim);
+      font-weight: 700;
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .summary-table td {
+      padding: 8px 4px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+    }
+    .summary-table tr:last-child td { border-bottom: none; }
+    .summary-table tr.selected-row {
+      background: rgba(56, 189, 248, 0.08);
+    }
+
     /* Alerts Screen */
     .alert-item {
       display: flex;
@@ -561,7 +740,7 @@
     .trade-pnl-val.neg { color: var(--rose); }
     .trade-tag { font-size: 11px; color: var(--text-muted); }
 
-    /* Bottom Navigation */
+    /* Bottom Navigation (4 tabs optimized for 360px+) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -572,24 +751,25 @@
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
       z-index: 40;
     }
     .nav-btn {
+      flex: 1;
       background: none;
       border: none;
       color: var(--text-dim);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      font-size: 11px;
+      gap: 3px;
+      font-size: 10px;
       font-weight: 700;
       cursor: pointer;
-      padding: 4px 16px;
+      padding: 4px 2px;
     }
     .nav-btn.active { color: var(--emerald); }
-    .nav-btn svg { width: 22px; height: 22px; }
+    .nav-btn svg { width: 20px; height: 20px; }
 
     /* Modal / Bottom Sheet */
     .modal-backdrop {
@@ -802,7 +982,102 @@
     </section>
 
     <!-- ==========================================
-         PANTALLA 2: ALERTAS MULTICRITERIO Y SONIDOS
+         PANTALLA 2: GRÁFICA BTC Y RANGOS MÁX/MÍN
+         ========================================== -->
+    <section id="view-chart" class="view">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Gráfica BTC</h1>
+          <p id="chart-status-sub" class="section-sub">Máximos, mínimos y rango en vivo</p>
+        </div>
+        <button type="button" class="btn-secondary" style="font-size:11px;padding:6px 10px;" onclick="refreshAllChartPeriods()">↻ Actualizar</button>
+      </div>
+
+      <!-- Selector de 6 Periodos -->
+      <div class="tf-grid">
+        <button type="button" class="tf-btn" data-tf="1h" onclick="selectTimeframe('1h')">1h</button>
+        <button type="button" class="tf-btn" data-tf="6h" onclick="selectTimeframe('6h')">6h</button>
+        <button type="button" class="tf-btn" data-tf="12h" onclick="selectTimeframe('12h')">12h</button>
+        <button type="button" class="tf-btn active" data-tf="24h" onclick="selectTimeframe('24h')">24h</button>
+        <button type="button" class="tf-btn" data-tf="7d" onclick="selectTimeframe('7d')">1 Sem</button>
+        <button type="button" class="tf-btn" data-tf="30d" onclick="selectTimeframe('30d')">1 Mes</button>
+      </div>
+
+      <!-- Tarjetas Máximo y Mínimo del Periodo -->
+      <div class="minmax-grid">
+        <div class="minmax-card high">
+          <div class="minmax-top">
+            <span style="color:var(--emerald);">▲ MÁXIMO (<span id="lbl-tf-high">24h</span>)</span>
+            <span id="high-dist-pct" style="color:var(--emerald);">—</span>
+          </div>
+          <div id="period-high-val" class="minmax-val">—</div>
+          <div id="period-high-time" class="minmax-meta">Cargando...</div>
+          <div class="minmax-actions">
+            <button type="button" class="mini-action-btn" onclick="alertFromLevel('high')">🔔 Alertar</button>
+            <button type="button" class="mini-action-btn" onclick="useLevelAsSL('high')">🛡️ Usar SL</button>
+          </div>
+        </div>
+
+        <div class="minmax-card low">
+          <div class="minmax-top">
+            <span style="color:var(--rose);">▼ MÍNIMO (<span id="lbl-tf-low">24h</span>)</span>
+            <span id="low-dist-pct" style="color:var(--rose);">—</span>
+          </div>
+          <div id="period-low-val" class="minmax-val">—</div>
+          <div id="period-low-time" class="minmax-meta">Cargando...</div>
+          <div class="minmax-actions">
+            <button type="button" class="mini-action-btn" onclick="alertFromLevel('low')">🔔 Alertar</button>
+            <button type="button" class="mini-action-btn" onclick="useLevelAsSL('low')">🛡️ Usar SL</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Canvas Interactivo de Precio -->
+      <div class="card" style="padding:12px;">
+        <div class="chart-header-bar">
+          <div id="chart-inspect-info" class="chart-inspect-info">Desliza el dedo sobre la gráfica</div>
+          <div class="chart-type-toggle">
+            <button type="button" id="btn-mode-line" class="chart-type-btn active" onclick="setChartMode('line')">Línea</button>
+            <button type="button" id="btn-mode-candle" class="chart-type-btn" onclick="setChartMode('candle')">Velas</button>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="btc-chart-canvas"></canvas>
+        </div>
+
+        <!-- Termómetro de posición dentro del rango -->
+        <div class="range-bar-wrap" style="margin-top:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);">
+            <span>Posición en rango: <strong id="range-pos-pct" style="color:var(--text-main);">50%</strong></span>
+            <span>Amplitud: <strong id="range-span-val" style="color:var(--blue);">—</strong></span>
+          </div>
+          <div class="range-track">
+            <div id="range-thumb" class="range-thumb" style="left:50%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla Resumen Multiperiodo -->
+      <div class="card" style="padding:14px;">
+        <h3 style="font-size:13px;font-weight:800;margin-bottom:8px;">Resumen de Rangos BTC</h3>
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>Plazo</th>
+              <th>Mínimo</th>
+              <th>Máximo</th>
+              <th style="text-align:right;">Rango %</th>
+            </tr>
+          </thead>
+          <tbody id="summary-table-body">
+            <tr><td colspan="4" style="color:var(--text-dim);text-align:center;">Cargando rangos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 3: ALERTAS MULTICRITERIO Y SONIDOS
          ========================================== -->
     <section id="view-alerts" class="view">
       <div class="section-header">
@@ -878,7 +1153,7 @@
     </section>
 
     <!-- ==========================================
-         PANTALLA 3: DIARIO DE OPERACIONES Y PyG
+         PANTALLA 4: DIARIO DE OPERACIONES Y PyG
          ========================================== -->
     <section id="view-history" class="view">
       <div class="section-header">
@@ -918,7 +1193,7 @@
 
   </main>
 
-  <!-- Navegación Inferior -->
+  <!-- Navegación Inferior (4 Pestañas) -->
   <nav class="bottom-nav">
     <button type="button" class="nav-btn active" id="nav-calc" onclick="switchView('calc')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -934,6 +1209,13 @@
         <line x1="16" y1="18" x2="16" y2="18.01" />
       </svg>
       Calculadora
+    </button>
+    <button type="button" class="nav-btn" id="nav-chart" onclick="switchView('chart')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+        <polyline points="16 7 22 7 22 13" />
+      </svg>
+      Gráfica
     </button>
     <button type="button" class="nav-btn" id="nav-alerts" onclick="switchView('alerts')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1036,7 +1318,8 @@
       CALC: 'aranbit_calc_v1',
       ACTIVE: 'aranbit_active_v1',
       HISTORY: 'aranbit_history_v1',
-      ALERTS: 'aranbit_alerts_v1'
+      ALERTS: 'aranbit_alerts_v1',
+      CHART_CACHE: 'aranbit_klines_cache_v1'
     };
 
     function safeSetStorage(key, value) {
@@ -1073,6 +1356,21 @@
       customAlerts: []
     };
 
+    // Estado de la Gráfica Multiperiodo
+    const TF_CONFIG = {
+      '1h':  { label: '1h',    interval: '1m',  limit: 60 },
+      '6h':  { label: '6h',    interval: '5m',  limit: 72 },
+      '12h': { label: '12h',   interval: '15m', limit: 48 },
+      '24h': { label: '24h',   interval: '15m', limit: 96 },
+      '7d':  { label: '1 Sem', interval: '1h',  limit: 168 },
+      '30d': { label: '1 Mes', interval: '4h',  limit: 180 }
+    };
+    let currentTimeframe = '24h';
+    let chartMode = 'line'; // 'line' | 'candle'
+    let chartDataByTf = {}; // { '24h': [ { t, o, h, l, c }, ... ] }
+    let activeChartRequestId = 0;
+    let hoverCandleIndex = null;
+
     // ==========================================
     // FORMATEADORES SEGUROS
     // ==========================================
@@ -1091,6 +1389,15 @@
       if (!isFinite(val) || isNaN(val) || val <= 0) return '—';
       const decimals = val < 10 ? 4 : 2;
       return '$' + val.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+
+    function formatShortDate(tsMs, tf) {
+      const d = new Date(tsMs);
+      const pad = (n) => String(n).padStart(2, '0');
+      if (tf === '7d' || tf === '30d') {
+        return `${pad(d.getDate())}/${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+      return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
 
     // ==========================================
@@ -1281,6 +1588,22 @@
       }
       document.getElementById('vol-base-price').textContent = formatPrice(alertState.volBasePrice);
 
+      // Actualizar última vela en caché de todos los periodos cargados
+      Object.keys(chartDataByTf).forEach((tf) => {
+        const arr = chartDataByTf[tf];
+        if (arr && arr.length > 0) {
+          const last = arr[arr.length - 1];
+          last.c = price;
+          if (price > last.h) last.h = price;
+          if (price < last.l) last.l = price;
+        }
+      });
+
+      if (document.getElementById('view-chart').classList.contains('active')) {
+        renderCurrentChart();
+        renderSummaryTable();
+      }
+
       updateActiveTradeFloating();
       evaluateAlerts(prevPrice, price);
     }
@@ -1289,6 +1612,393 @@
       if (!liveBtcPrice) return;
       document.getElementById('input-entry').value = liveBtcPrice.toFixed(2);
       calculate();
+    }
+
+    // ==========================================
+    // LÓGICA DE GRÁFICA BTC MULTIPERIODO
+    // ==========================================
+    async function fetchKlinesForTf(tf) {
+      const cfg = TF_CONFIG[tf];
+      if (!cfg) return null;
+      const url = `https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=${cfg.interval}&limit=${cfg.limit}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const raw = await res.json();
+      return raw.map((k) => ({
+        t: Number(k[0]),
+        o: parseFloat(k[1]),
+        h: parseFloat(k[2]),
+        l: parseFloat(k[3]),
+        c: parseFloat(k[4])
+      }));
+    }
+
+    async function selectTimeframe(tf) {
+      currentTimeframe = tf;
+      hoverCandleIndex = null;
+      document.querySelectorAll('.tf-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tf === tf);
+      });
+      document.getElementById('lbl-tf-high').textContent = TF_CONFIG[tf].label;
+      document.getElementById('lbl-tf-low').textContent = TF_CONFIG[tf].label;
+
+      if (chartDataByTf[tf] && chartDataByTf[tf].length > 0) {
+        renderCurrentChart();
+        renderSummaryTable();
+      }
+
+      const reqId = ++activeChartRequestId;
+      try {
+        const candles = await fetchKlinesForTf(tf);
+        if (reqId !== activeChartRequestId) return; // Evitar race condition
+        if (candles && candles.length > 0) {
+          chartDataByTf[tf] = candles;
+          safeSetStorage(STORAGE_KEYS.CHART_CACHE, chartDataByTf);
+          document.getElementById('chart-status-sub').textContent = `Rango ${TF_CONFIG[tf].label} actualizado en vivo`;
+          renderCurrentChart();
+          renderSummaryTable();
+        }
+      } catch (e) {
+        if (reqId === activeChartRequestId) {
+          document.getElementById('chart-status-sub').textContent = 'Mostrando caché local (sin conexión)';
+          renderCurrentChart();
+          renderSummaryTable();
+        }
+      }
+    }
+
+    async function refreshAllChartPeriods() {
+      const tfs = Object.keys(TF_CONFIG);
+      await selectTimeframe(currentTimeframe);
+      for (const tf of tfs) {
+        if (tf === currentTimeframe) continue;
+        try {
+          const candles = await fetchKlinesForTf(tf);
+          if (candles && candles.length > 0) {
+            chartDataByTf[tf] = candles;
+          }
+        } catch (e) {}
+      }
+      safeSetStorage(STORAGE_KEYS.CHART_CACHE, chartDataByTf);
+      renderSummaryTable();
+    }
+
+    function setChartMode(mode) {
+      chartMode = mode;
+      document.getElementById('btn-mode-line').classList.toggle('active', mode === 'line');
+      document.getElementById('btn-mode-candle').classList.toggle('active', mode === 'candle');
+      renderCurrentChart();
+    }
+
+    function computePeriodStats(candles) {
+      if (!candles || candles.length === 0) return null;
+      let maxVal = -Infinity, maxTime = 0;
+      let minVal = Infinity, minTime = 0;
+      candles.forEach((c) => {
+        if (c.h > maxVal) { maxVal = c.h; maxTime = c.t; }
+        if (c.l < minVal) { minVal = c.l; minTime = c.t; }
+      });
+      const lastClose = liveBtcPrice || candles[candles.length - 1].c;
+      const span = maxVal - minVal;
+      const spanPct = minVal > 0 ? (span / minVal) * 100 : 0;
+      const posPct = span > 0 ? Math.max(0, Math.min(100, ((lastClose - minVal) / span) * 100)) : 50;
+      const distHighPct = lastClose > 0 ? ((maxVal - lastClose) / lastClose) * 100 : 0;
+      const distLowPct = lastClose > 0 ? ((minVal - lastClose) / lastClose) * 100 : 0;
+
+      return { maxVal, maxTime, minVal, minTime, lastClose, span, spanPct, posPct, distHighPct, distLowPct };
+    }
+
+    function renderCurrentChart() {
+      const candles = chartDataByTf[currentTimeframe];
+      const canvas = document.getElementById('btc-chart-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      if (!candles || candles.length < 2) {
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Cargando histórico de BTC...', W / 2, H / 2);
+        return;
+      }
+
+      const stats = computePeriodStats(candles);
+
+      // Actualizar tarjetas Máx / Mín y termómetro
+      document.getElementById('period-high-val').textContent = formatPrice(stats.maxVal);
+      document.getElementById('period-high-time').textContent = formatShortDate(stats.maxTime, currentTimeframe);
+      document.getElementById('high-dist-pct').textContent = `+${stats.distHighPct.toFixed(2)}%`;
+
+      document.getElementById('period-low-val').textContent = formatPrice(stats.minVal);
+      document.getElementById('period-low-time').textContent = formatShortDate(stats.minTime, currentTimeframe);
+      document.getElementById('low-dist-pct').textContent = `${stats.distLowPct.toFixed(2)}%`;
+
+      document.getElementById('range-pos-pct').textContent = `${Math.round(stats.posPct)}%`;
+      document.getElementById('range-span-val').textContent = `${formatMoney(stats.span)} (${stats.spanPct.toFixed(2)}%)`;
+      document.getElementById('range-thumb').style.left = `${stats.posPct}%`;
+
+      // Márgenes internos del gráfico
+      const padL = 10, padR = 56, padT = 16, padB = 22;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      // Rango vertical con pequeño margen (6%)
+      const rawSpan = stats.maxVal - stats.minVal || 1;
+      const yMin = stats.minVal - rawSpan * 0.06;
+      const yMax = stats.maxVal + rawSpan * 0.06;
+      const ySpan = yMax - yMin;
+
+      const priceToY = (p) => padT + plotH - ((p - yMin) / ySpan) * plotH;
+      const idxToX = (i) => padL + (i / (candles.length - 1)) * plotW;
+
+      // Rejilla horizontal suave (3 niveles)
+      ctx.strokeStyle = 'rgba(51, 65, 85, 0.45)';
+      ctx.lineWidth = 1;
+      ctx.font = '600 10px sans-serif';
+      ctx.fillStyle = '#64748b';
+      ctx.textAlign = 'left';
+
+      [stats.maxVal, (stats.maxVal + stats.minVal) / 2, stats.minVal].forEach((lvl) => {
+        const y = priceToY(lvl);
+        ctx.beginPath();
+        ctx.setLineDash([3, 3]);
+        ctx.moveTo(padL, y);
+        ctx.lineTo(W - padR, y);
+        ctx.stroke();
+        ctx.fillText(Math.round(lvl).toLocaleString('en-US'), W - padR + 5, y + 3);
+      });
+      ctx.setLineDash([]);
+
+      // Líneas de la Operación Activa (si entran en el rango visible)
+      if (activeTrade) {
+        const drawTradeLevel = (price, color, tag) => {
+          if (!price || price < yMin || price > yMax) return;
+          const y = priceToY(price);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(W - padR, y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = color;
+          ctx.fillText(tag, padL + 4, y - 3);
+        };
+        drawTradeLevel(activeTrade.entry, '#38bdf8', 'ENT');
+        drawTradeLevel(activeTrade.sl, '#f43f5e', 'SL');
+        if (activeTrade.tp) drawTradeLevel(activeTrade.tp, '#10b981', 'TP');
+      }
+
+      // Dibujar Curva o Velas
+      if (chartMode === 'line') {
+        const isUp = candles[candles.length - 1].c >= candles[0].o;
+        const mainColor = isUp ? '#10b981' : '#f43f5e';
+
+        // Área degradada
+        const grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+        grad.addColorStop(0, isUp ? 'rgba(16, 185, 129, 0.28)' : 'rgba(244, 63, 94, 0.28)');
+        grad.addColorStop(1, 'rgba(7, 13, 23, 0.0)');
+
+        ctx.beginPath();
+        candles.forEach((c, i) => {
+          const x = idxToX(i);
+          const y = priceToY(c.c);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.lineTo(idxToX(candles.length - 1), padT + plotH);
+        ctx.lineTo(idxToX(0), padT + plotH);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Línea principal
+        ctx.beginPath();
+        candles.forEach((c, i) => {
+          const x = idxToX(i);
+          const y = priceToY(c.c);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = mainColor;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      } else {
+        // Velas japonesas
+        const step = plotW / candles.length;
+        const bodyW = Math.max(1.5, step * 0.62);
+        candles.forEach((c, i) => {
+          const x = padL + (i + 0.5) * step;
+          const isGreen = c.c >= c.o;
+          const color = isGreen ? '#10b981' : '#f43f5e';
+          ctx.strokeStyle = color;
+          ctx.fillStyle = color;
+          ctx.lineWidth = 1;
+
+          // Mecha
+          ctx.beginPath();
+          ctx.moveTo(x, priceToY(c.h));
+          ctx.lineTo(x, priceToY(c.l));
+          ctx.stroke();
+
+          // Cuerpo
+          const yOpen = priceToY(c.o);
+          const yClose = priceToY(c.c);
+          const top = Math.min(yOpen, yClose);
+          const height = Math.max(1.5, Math.abs(yClose - yOpen));
+          ctx.fillRect(x - bodyW / 2, top, bodyW, height);
+        });
+      }
+
+      // Eje temporal inferior (inicio, medio, fin)
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 9px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(formatShortDate(candles[0].t, currentTimeframe), padL, H - 6);
+      ctx.textAlign = 'center';
+      ctx.fillText(formatShortDate(candles[Math.floor(candles.length / 2)].t, currentTimeframe), padL + plotW / 2, H - 6);
+      ctx.textAlign = 'right';
+      ctx.fillText('Ahora', W - padR, H - 6);
+
+      // Cursor táctil de inspección (Crosshair)
+      const inspectLabel = document.getElementById('chart-inspect-info');
+      if (hoverCandleIndex !== null && candles[hoverCandleIndex]) {
+        const hc = candles[hoverCandleIndex];
+        const hx = chartMode === 'line'
+          ? idxToX(hoverCandleIndex)
+          : padL + (hoverCandleIndex + 0.5) * (plotW / candles.length);
+        const hy = priceToY(hc.c);
+
+        ctx.strokeStyle = 'rgba(248, 250, 252, 0.55)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([2, 2]);
+        ctx.beginPath();
+        ctx.moveTo(hx, padT);
+        ctx.lineTo(hx, padT + plotH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(hx, hy, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        inspectLabel.innerHTML = `<span style="color:var(--blue);">${formatShortDate(hc.t, currentTimeframe)}</span> · C: <strong style="color:#fff;">${formatPrice(hc.c)}</strong> (H:${Math.round(hc.h)} L:${Math.round(hc.l)})`;
+      } else {
+        inspectLabel.textContent = 'Desliza el dedo sobre la gráfica';
+      }
+    }
+
+    function setupChartTouch() {
+      const canvas = document.getElementById('btc-chart-canvas');
+      if (!canvas) return;
+      const handlePointer = (clientX) => {
+        const candles = chartDataByTf[currentTimeframe];
+        if (!candles || candles.length < 2) return;
+        const rect = canvas.getBoundingClientRect();
+        const padL = 10, padR = 56;
+        const plotW = rect.width - padL - padR;
+        const relX = Math.max(0, Math.min(plotW, clientX - rect.left - padL));
+        const idx = Math.round((relX / plotW) * (candles.length - 1));
+        hoverCandleIndex = Math.max(0, Math.min(candles.length - 1, idx));
+        renderCurrentChart();
+      };
+
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) {
+          e.preventDefault();
+          handlePointer(e.touches[0].clientX);
+        }
+      }, { passive: false });
+
+      canvas.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          e.preventDefault();
+          handlePointer(e.touches[0].clientX);
+        }
+      }, { passive: false });
+
+      canvas.addEventListener('touchend', () => {
+        hoverCandleIndex = null;
+        renderCurrentChart();
+      });
+
+      canvas.addEventListener('mousemove', (e) => handlePointer(e.clientX));
+      canvas.addEventListener('mouseleave', () => {
+        hoverCandleIndex = null;
+        renderCurrentChart();
+      });
+    }
+
+    function renderSummaryTable() {
+      const tbody = document.getElementById('summary-table-body');
+      if (!tbody) return;
+      const tfs = Object.keys(TF_CONFIG);
+      const rows = tfs.map((tf) => {
+        const candles = chartDataByTf[tf];
+        const isSelected = tf === currentTimeframe;
+        if (!candles || candles.length === 0) {
+          return `<tr class="${isSelected ? 'selected-row' : ''}" onclick="selectTimeframe('${tf}')" style="cursor:pointer;">
+            <td>${TF_CONFIG[tf].label}</td>
+            <td colspan="3" style="color:var(--text-dim);">Tocar para cargar...</td>
+          </tr>`;
+        }
+        const st = computePeriodStats(candles);
+        return `<tr class="${isSelected ? 'selected-row' : ''}" onclick="selectTimeframe('${tf}')" style="cursor:pointer;">
+          <td style="color:${isSelected ? 'var(--blue)' : 'var(--text-main)'};">${TF_CONFIG[tf].label}</td>
+          <td style="color:var(--rose);">${formatPrice(st.minVal)}</td>
+          <td style="color:var(--emerald);">${formatPrice(st.maxVal)}</td>
+          <td style="text-align:right;color:var(--text-muted);">${st.spanPct.toFixed(2)}%</td>
+        </tr>`;
+      }).join('');
+      tbody.innerHTML = rows;
+    }
+
+    function alertFromLevel(type) {
+      const candles = chartDataByTf[currentTimeframe];
+      const st = computePeriodStats(candles);
+      if (!st) return;
+      const price = Number((type === 'high' ? st.maxVal : st.minVal).toFixed(2));
+      const initialSide = liveBtcPrice !== null ? (liveBtcPrice >= price ? 'above' : 'below') : null;
+      alertState.customAlerts.unshift({
+        id: Date.now().toString(),
+        price,
+        sound: type === 'high' ? 'soft' : 'urgent',
+        initialSide,
+        enabled: true,
+        triggered: false
+      });
+      saveAlertSettings(false);
+      renderAlertsScreen();
+      showToast('Alerta Creada', `Aviso configurado en ${formatPrice(price)} (${type === 'high' ? 'Máx' : 'Mín'} ${TF_CONFIG[currentTimeframe].label})`, 'success', 'double');
+    }
+
+    function useLevelAsSL(type) {
+      const candles = chartDataByTf[currentTimeframe];
+      const st = computePeriodStats(candles);
+      if (!st) return;
+      const level = Number((type === 'high' ? st.maxVal : st.minVal).toFixed(2));
+      document.getElementById('input-sl').value = level;
+      if (type === 'high') {
+        setDirection('SHORT');
+      } else {
+        setDirection('LONG');
+      }
+      calculate();
+      switchView('calc');
+      showToast('Stop Loss Aplicado', `SL fijado en ${formatPrice(level)} (${type === 'high' ? 'Corto' : 'Largo'})`, 'info', 'double');
     }
 
     // ==========================================
@@ -1429,6 +2139,7 @@
       safeSetStorage(STORAGE_KEYS.ACTIVE, activeTrade);
       renderActiveTrade();
       renderAlertsScreen();
+      if (document.getElementById('view-chart').classList.contains('active')) renderCurrentChart();
       showToast('Operación Fijada', `Vigilando ${activeTrade.direction} en ${formatPrice(activeTrade.entry)}`, 'success', 'double');
     }
 
@@ -1437,6 +2148,7 @@
       safeRemoveStorage(STORAGE_KEYS.ACTIVE);
       renderActiveTrade();
       renderAlertsScreen();
+      if (document.getElementById('view-chart').classList.contains('active')) renderCurrentChart();
       showToast('Operación Descartada', 'Se ha quitado la vigilancia sin registrar PyG.', 'info', 'double');
     }
 
@@ -1975,10 +2687,16 @@
     // NAVEGACIÓN ENTRE PESTAÑAS
     // ==========================================
     function switchView(name) {
-      ['calc', 'alerts', 'history'].forEach((v) => {
+      ['calc', 'chart', 'alerts', 'history'].forEach((v) => {
         document.getElementById('view-' + v).classList.toggle('active', v === name);
         document.getElementById('nav-' + v).classList.toggle('active', v === name);
       });
+      if (name === 'chart') {
+        selectTimeframe(currentTimeframe);
+        if (Object.keys(chartDataByTf).length < 6) {
+          refreshAllChartPeriods();
+        }
+      }
     }
 
     // ==========================================
@@ -2010,13 +2728,25 @@
         if (a) alertState = { ...alertState, ...a };
       } catch (e) {}
 
+      try {
+        const cc = JSON.parse(localStorage.getItem(STORAGE_KEYS.CHART_CACHE));
+        if (cc && typeof cc === 'object') chartDataByTf = cc;
+      } catch (e) {}
+
       calculate();
       renderActiveTrade();
       renderAlertsScreen();
       renderHistory();
+      setupChartTouch();
 
       fetchInitialBtc();
       connectBinanceWS();
+
+      window.addEventListener('resize', () => {
+        if (document.getElementById('view-chart').classList.contains('active')) {
+          renderCurrentChart();
+        }
+      });
 
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('SW error:', err));

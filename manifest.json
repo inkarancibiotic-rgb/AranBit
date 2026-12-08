@@ -1,8 +1,8 @@
 {
   "id": "./index.html",
-  "name": "AranBit — BTC Risk & Trade Monitor",
+  "name": "AranBit — BTC Risk, Chart & Trade Monitor",
   "short_name": "AranBit",
-  "description": "Calculadora de tamaño de posición, monitor de precio BTC en vivo, alertas sonoras y diario de operaciones PyG.",
+  "description": "Calculadora de tamaño de posición, gráfica BTC multiperiodo (1h/6h/12h/24h/1Sem/1Mes), alertas sonoras y diario de operaciones PyG.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
